@@ -262,6 +262,7 @@ ReShade EndScene/Present hook срабатывает после нашего End
 | v38 | Попытка отложить flip после блюр-композита по триггеру `ALPHATESTENABLE=TRUE`. Не сработала — блюр сам дёргает ATE. |
 | v38.1 | Расширенный SRS-лог для поиска уникального HUD-start сигнала (`r_mirrorViewmodel_logBlur`, диагностика, удалена в финале). |
 | **v38.2** | HUD-start сигнатура `CULLMODE=1 + ABE=1 + SB=2 + ATE 0→1`. Deferred `r_fullMirror` флип и `r_hudMirror` capture теперь срабатывают **после** блюр-композита. Ghost устранён в обоих сценариях. |
+| **v39** | Фикс «citystreets не зеркалится с первой попытки»: (1) второй вариант tonemap-сигнатуры `c7=(k,k,k,4095)` (на citystreets старый структурный матч не проходил и детект работал только через случайно залатченный PS-кэш — «лотерея перезапуска»); (2) once-per-frame латч флипа — citystreets эмитит этот c7 дважды за кадр, два флипа взаимо-отменялись бы. Плюс `[fmlog]` диагностика (см. §3.6). |
 
 ---
 
@@ -293,7 +294,7 @@ ReShade EndScene/Present hook срабатывает после нашего End
 3. **Гильзы летят не туда** — `r_mirrorViewmodel_mirrorFxAxis 2` (RH-mirror).
 4. **MXAO рисует тени гуна на стене (без `r_fullMirror`)** — `r_mirrorViewmodel_depthFix 2` + `r_mirrorViewmodel_clearRttDepth 1`.
 5. **MXAO рисует ghost-тени мира при `r_fullMirror 1/2`** — `r_fullMirrorDepth 1` (default v36). Если не помогло — проверь что ReShade Generic Depth действительно подбирает нужный depth (в ReShade addon UI).
-6. **Мир не зеркалится при `r_fullMirror 1` на конкретной карте (напр. citystreets), лечится перезапуском** — включи `/r_mirrorViewmodel_log 1` и посмотри строки `[fmlog] ... FM SUMMARY` (v39 диагностика, см. §3.6): `c7>=2 flips>=2` = движок эмитит два tonemap-c7 за кадр и flip'ы взаимо-отменяются; `c7=0 flips=0` = детект не сработал. Приложи вывод + `/mirror_dump 3` к issue.
+6. **Мир не зеркалится при `r_fullMirror 1` на конкретной карте (напр. citystreets)** — исправлено в v39 (второй вариант tonemap-сигнатуры + once-per-frame латч). Если всё ещё воспроизводится — включи `/r_mirrorViewmodel_log 1` и посмотри строки `[fmlog] ... FM SUMMARY` (см. §3.6): здоровый кадр `c7=1 flips=1`; `c7=0 flips=0` = детект не сработал (новая пермутация шейдера). Приложи вывод + `/mirror_dump 3` к issue.
 7. **Ghost-полоса при `r_blur 1` + `r_fullMirror 1` или `r_hudMirror 1`** — должно работать само на v38.2. Если ghost всё-таки виден — собери `mirror_dump 3` (см. §3.6) на проблемном кадре и приложи к issue.
 8. **Гун не следует за `r_filmTweakBrightness/Contrast/Desaturation` / `r_contrast` / `r_desaturation`** — должно работать само на v37.2 (`r_mirrorViewmodel_rttTonemapInject 1` default). Если не работает — `mirror_dump 3`.
 9. **Killstreak-баннер с жирной обводкой при `r_hudMirror 1`** — known limitation, переключись на `r_fullMirror 2`.

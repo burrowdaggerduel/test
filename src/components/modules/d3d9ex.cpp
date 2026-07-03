@@ -146,6 +146,17 @@ namespace components
 		static int  g_fm_flips_this_frame     = 0;
 		static int  g_fm_flip_fail_this_frame = 0;
 
+		// v39: once-per-frame flip latch. The engine can upload the tonemap
+		// c7 fingerprint MORE THAN ONCE per frame (citystreets emits the
+		// (k,k,k,4095) variant twice, mirror_dump_20260703_024955). Without
+		// this latch every match schedules a flip and an even number of
+		// flips cancels out (color and depth both return to the original
+		// orientation => world looks un-mirrored). Set on the first
+		// successful do_fullscreen_flip of the frame; the r_fullMirror==1
+		// detector refuses to arm again while it is set. Reset in
+		// BeginScene.
+		static bool g_fullmirror_flip_done_this_frame = false;
+
 		// v37.2: pixel-shader-pointer cache for the engine's post-FX tonemap pass.
 		// Latched on the FIRST successful structural match; used as a fallback
 		// when the dvar settings push c7 outside even the widened structural
@@ -162,12 +173,25 @@ namespace components
 		// Widened bounds capture all dvar combos observed in PR #4 diagnostics
 		// (default: c70=-0.066/c73=2.77; r_contrast=2: c70=-0.766; r_desaturation=0:
 		// c73=13.24) with margin.
+		// v39: second tonemap-shader permutation observed on citystreets
+		// (mirror_dump_20260703_024955 / _025737). This variant uploads
+		// c7 = (k, k, k, 4095.0) at StartRegister==7 count==1 where k is a
+		// small filmtweak-derived value of EITHER sign (-0.0125 in the
+		// working dump, +0.005 in the broken one). The original signature
+		// (c70 < 0, c73 in (0.5, 20)) never matches it, so on maps that
+		// select this permutation detection only worked when the v37.2
+		// PS-pointer cache happened to be latched earlier (menu / another
+		// map) - i.e. a restart lottery. w == 4095 is distinctive enough
+		// to accept as a structural signal on its own: equal RGB is still
+		// required, and the detector only sees point uploads at c7.
 		static inline bool match_tonemap_structural(float c70, float c71, float c72, float c73)
 		{
 			auto fapprox_eq = [](float a, float b) { float d = a - b; if (d < 0) d = -d; return d < 1e-4f; };
-			return c70 < 0.0f && c70 > -1.5f
-				&& fapprox_eq(c70, c71) && fapprox_eq(c70, c72)
-				&& c73 > 0.5f && c73 < 20.0f;
+			if (!(fapprox_eq(c70, c71) && fapprox_eq(c70, c72))) return false;
+			if (c70 < 0.0f && c70 > -1.5f && c73 > 0.5f && c73 < 20.0f) return true;
+			const float d4095 = c73 - 4095.0f;
+			return c70 > -1.5f && c70 < 1.5f
+				&& d4095 > -0.5f && d4095 < 0.5f;
 		}
 
 		// v37.2: tonemap signal = structural match OR (cached PS + RGB equality).
@@ -718,7 +742,7 @@ namespace components
 			// site fired it (post-draw pending, HUD-gated fire, EndScene
 			// fallback, r_fullMirror==2 EndScene). Two or more successful
 			// flips within one frame cancel each other visually.
-			if (ok) ++g_fm_flips_this_frame;
+			if (ok) { ++g_fm_flips_this_frame; g_fullmirror_flip_done_this_frame = true; }
 			else    ++g_fm_flip_fail_this_frame;
 			return ok;
 		}
@@ -970,6 +994,7 @@ namespace components
 			g_pending_early_composite = false;
 			g_pending_fullmirror_flip = false;
 			g_pending_fullmirror_flip_hud_gated = false; // v38: blur fix
+			g_fullmirror_flip_done_this_frame = false;   // v39: once-per-frame latch
 			g_tonemap_ps_cache       = nullptr; // v37.2: weak ref, drop on device reset
 			release_targets();
 			release_flip_target();
@@ -1562,6 +1587,7 @@ namespace components
 		mirror_rtt::g_fm_c7_struct_this_frame = 0;
 		mirror_rtt::g_fm_flips_this_frame     = 0;
 		mirror_rtt::g_fm_flip_fail_this_frame = 0;
+		mirror_rtt::g_fullmirror_flip_done_this_frame = false; // v39 once-per-frame latch
 
 		// v35.8.1 diagnostic: reset HUD-RTT per-frame counters here so values
 		// represent ONLY the current frame even when /mirror_dump is OFF. The
@@ -2881,7 +2907,11 @@ namespace components
 				// also survives extreme r_contrast / r_desaturation values.
 				const bool is_pre_hud_signal = mirror_rtt::match_tonemap_signal(
 					m_pIDirect3DDevice9, c70, c71, c72, c73);
-				if (is_pre_hud_signal)
+				// v39: once-per-frame gate. Citystreets uploads a matching
+				// c7 fingerprint TWICE per frame; arming twice fires two
+				// flips which cancel each other. Refuse to arm again after
+				// the frame's flip has already executed.
+				if (is_pre_hud_signal && !mirror_rtt::g_fullmirror_flip_done_this_frame)
 				{
 					// v39 diagnostic: count every c7 match the fullMirror
 					// detector accepts and log its values. More than one
