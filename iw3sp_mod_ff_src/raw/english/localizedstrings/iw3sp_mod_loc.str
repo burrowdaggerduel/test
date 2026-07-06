@@ -1,0 +1,238 @@
+// Note to translators:
+// If a sentence is the same in your language then please change it to "#same"
+//
+// eg:
+// LANG_ENGLISH  "HALT"
+// LANG_GERMAN   "#same"
+//
+// (This is so we can tell which strings have been signed-off as ok to be the same words for QA
+//  and because we do not store duplicate strings, which will then get exported again next time
+//  as being untranslated.)
+//
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           MENU_UNLOCK_ALL
+LANG_ENGLISH        "Unlock All Missions & Cheats"
+
+REFERENCE           MENU_RESET_ALL
+LANG_ENGLISH        "Reset Missions Progress & Cheats"
+
+REFERENCE           MENU_ARE_YOU_SURE_UNLOCK
+LANG_ENGLISH        "Unlock all missions and cheats?"
+
+REFERENCE           MENU_ARE_YOU_SURE_RESET
+LANG_ENGLISH        "Are you sure you want to reset your mission progress and cheats?"
+
+REFERENCE           MENU_QUIT_TO_DESKTOP
+LANG_ENGLISH        "Quit to Desktop"
+
+REFERENCE           MENU_LASTCHECKPOINT
+LANG_ENGLISH        "Last Checkpoint"
+
+REFERENCE           MENU_LASTCHECKPOINT_DESC
+LANG_ENGLISH        "Restart to the last checkpoint?"
+
+REFERENCE           MENU_STATSHASBEENRESET
+LANG_ENGLISH        "Your profile progress, including missions and cheats, has been reset."
+
+REFERENCE           MENU_UPDATE_NEW_UPDATE
+LANG_ENGLISH        "New client update available.\n Do you want to download the new update?"
+
+REFERENCE           MENU_UPDATE_REQUIRES_RESTART
+LANG_ENGLISH        "Update requires restart."
+
+REFERENCE           MENU_UPDATE_RESTART
+LANG_ENGLISH        "Restart the game"
+
+REFERENCE           MENU_ENABLE_AUTOUPDATE
+LANG_ENGLISH        "Automatic Update"
+
+REFERENCE           MENU_CHECK_FOR_UPDATE
+LANG_ENGLISH        "Check For Update"
+
+REFERENCE           MENU_CHECKING_UPDATE
+LANG_ENGLISH        "Checking for updates"
+
+REFERENCE           MENU_NO_UPDATES_AVAILABLE
+LANG_ENGLISH        "No updates available"
+
+REFERENCE           MENU_SERVER_OFFLINE
+LANG_ENGLISH        "Update download unavailable. Server offline."
+
+REFERENCE           MENU_UPDATER_CUR_DOWNLOAD_SPEED
+LANG_ENGLISH        "Current Download Speed: "
+
+REFERENCE           MENU_ACHIEVEMENTS
+LANG_ENGLISH        "Achievements"
+
+REFERENCE           MENU_ACHIEVEMENTS_TITLE
+LANG_ENGLISH        "ACHIEVEMENTS"
+
+REFERENCE           MENU_ACHIEVEMENTS_DATE_RECEIVED
+LANG_ENGLISH        "Date Received:"
+
+REFERENCE           MENU_IW3SP_MOD_OPTIONS
+LANG_ENGLISH        "IW3SP-MOD"
+
+REFERENCE           MENU_RESET_ACHIEVEMENTS
+LANG_ENGLISH        "Reset Achievements"
+
+REFERENCE           MENU_RESET_ACHIEVEMENTS_SURE
+LANG_ENGLISH        "Are you want to reset the progress of achievements?"
+
+REFERENCE           MENU_RESET_ACHIEVEMENTS_COMPELETED
+LANG_ENGLISH        "The progress of achievements has been reset"
+
+REFERENCE           MENU_ENEMY_INTEL_TITLE
+LANG_ENGLISH        "Enemy Intelligence"
+
+REFERENCE           MENU_ENEMY_INTEL_COUNT
+LANG_ENGLISH        "&&1/&&2 Intel found"
+
+REFERENCE           MENU_EXTERNAL_CONSOLE
+LANG_ENGLISH        "External Console"
+
+REFERENCE           MENU_BRANDING
+LANG_ENGLISH        "Version Showcase"
+
+REFERENCE           MENU_WIP
+LANG_ENGLISH        "WORK IN PROGRESS"
+
+REFERENCE           MENU_STATS_TITLE
+LANG_ENGLISH        "STATS"
+
+REFERENCE           MENU_STATS
+LANG_ENGLISH        "Stats"
+
+REFERENCE           MENU_CAREER_BULLETS_FIRED
+LANG_ENGLISH        "Bullets fired"
+
+REFERENCE           MENU_CAREER_BULLETS_HIT
+LANG_ENGLISH        "Bullets hit"
+
+REFERENCE           MENU_CAREER_DEATHS
+LANG_ENGLISH        "Deaths"
+
+REFERENCE           MENU_CAREER_HEADSHOTS
+LANG_ENGLISH        "Headshots"
+
+REFERENCE           MENU_CAREER_KILLS
+LANG_ENGLISH        "Kills"
+
+REFERENCE           MENU_CAREER_PLAYTIMESP
+LANG_ENGLISH        "Total Play Time"
+
+REFERENCE           MENU_SP_STAT_TIME_FORMAT
+LANG_ENGLISH        "D      H        M       S"
+
+REFERENCE           MENU_MUSIC_VOLUME
+LANG_ENGLISH        "Music Volume"
+
+REFERENCE           MENU_VOICE_VOLUME
+LANG_ENGLISH        "Voice Volume"
+
+REFERENCE           MENU_CINEMATIC_VOLUME
+LANG_ENGLISH        "Cinematic Volume"
+
+REFERENCE           MENU_KEYBOARD_AND_MOUSE_OPTIONS
+LANG_ENGLISH        "Keyboard/Mouse"
+
+REFERENCE           MENU_GAMEPAD_OPTIONS
+LANG_ENGLISH        "Gamepad"
+
+REFERENCE           MENU_GAMEPAD_MISC_SETTINGS
+LANG_ENGLISH        "Misc Settings"
+
+REFERENCE           MENU_GAMEPAD_BUTTONS_AND_STICKS_SETTINGS
+LANG_ENGLISH        "Button/Sticks"
+
+REFERENCE           MENU_GAMEPAD_RESET_DEFAULT_SETTINGS
+LANG_ENGLISH        "Reset Default Controls"
+
+REFERENCE           MENU_GAMEPAD_ENABLED
+LANG_ENGLISH        "Gamepad Enabled"
+
+REFERENCE           MENU_GAMEPAD_BUTTON_STYLE
+LANG_ENGLISH        "Button Style"
+
+REFERENCE           MENU_GAMEPAD_BUTTON_STYLE_XBOX
+LANG_ENGLISH        "Xbox"
+
+REFERENCE           MENU_GAMEPAD_BUTTON_STYLE_SONY
+LANG_ENGLISH        "PlayStation"
+
+REFERENCE           MENU_GAMEPAD_SENSITIVITY_LOW
+LANG_ENGLISH        "Low"
+
+REFERENCE           MENU_GAMEPAD_SENSITIVITY_MEDIUM
+LANG_ENGLISH        "Medium"
+
+REFERENCE           MENU_GAMEPAD_SENSITIVITY_HIGH
+LANG_ENGLISH        "High"
+
+REFERENCE           MENU_GAMEPAD_SENSITIVITY_VERY_HIGH
+LANG_ENGLISH        "Very High"
+
+REFERENCE           MENU_GAMEPAD_SENSITIVITY_INSANE
+LANG_ENGLISH        "Insane"
+
+REFERENCE           MENU_GAMEPAD_SENSITIVITY_CUSTOM_3
+LANG_ENGLISH        "(Custom): 3"
+
+REFERENCE           MENU_GAMEPAD_SENSITIVITY_CUSTOM_5
+LANG_ENGLISH        "(Custom): 5"
+
+REFERENCE           MENU_GAMEPAD_SENSITIVITY_CUSTOM_6
+LANG_ENGLISH        "(Custom): 6"
+
+REFERENCE           MENU_GAMEPAD_SENSITIVITY_CUSTOM_8
+LANG_ENGLISH        "(Custom): 8"
+
+REFERENCE           MENU_GAMEPAD_SENSITIVITY_CUSTOM_9
+LANG_ENGLISH        "(Custom): 9"
+
+REFERENCE           MENU_CHANGELOG
+LANG_ENGLISH        "Changelog"
+
+REFERENCE           MENU_CHANGELOG_TITLE
+LANG_ENGLISH        "CHANGELOG"
+
+REFERENCE           MENU_CHANGELOG_CANT_GET
+LANG_ENGLISH        "Unable to get changelog."
+
+REFERENCE           MENU_ALLOW_CHEATS_CMD
+LANG_ENGLISH        "Allow Cheat Commands"
+
+REFERENCE           MENU_VIDEO
+LANG_ENGLISH        "Video"
+
+REFERENCE           MENU_VIDEO_SETTINGS
+LANG_ENGLISH        "Video Settings"
+
+REFERENCE           MENU_GRAPHICS_SETTINGS
+LANG_ENGLISH        "Graphics Settings"
+
+REFERENCE           MENU_BRIGHTNESS_WARNING
+LANG_ENGLISH        "Brightness adjustment has no effect when playing in a window."
+
+REFERENCE           MENU_8X
+LANG_ENGLISH        "8x"
+
+REFERENCE           MENU_16X
+LANG_ENGLISH        "16x"
+
+REFERENCE           MENU_DISPLAY_MODE
+LANG_ENGLISH        "Display Mode"
+
+REFERENCE           MENU_DISPLAY_MODE_FULL
+LANG_ENGLISH        "Fullscreen"
+
+REFERENCE           MENU_DISPLAY_MODE_WIN
+LANG_ENGLISH        "Windowed"
+
+REFERENCE           MENU_DISPLAY_MODE_WIN_NO_BORD
+LANG_ENGLISH        "Windowed (No Borders)"
+
+ENDMARKER
